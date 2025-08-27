@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://ddubadbsj5wa5"]
+
+[ext_resource type="SpriteFrames" uid="uid://b7g4yblos6aos" path="res://assets/sprites/alex.tres" id="1_g6hh1"]
+[ext_resource type="Script" uid="uid://bf4ia5o5s0jp0" path="res://player.gd" id="1_sxbc3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n3huj"]
+size = Vector2(8, 8)
+
+[node name="Player" type="CharacterBody2D"]
+position = Vector2(0, 10)
+collision_mask = 2
+motion_mode = 1
+script = ExtResource("1_sxbc3")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("1_g6hh1")
+animation = &"IDLE_DOWN"
+offset = Vector2(0, -15)
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_n3huj")
+
+[node name="Hand" type="RayCast2D" parent="."]
+target_position = Vector2(24, 0)
+collision_mask = 4
+hit_from_inside = true
+collide_with_areas = true
+collide_with_bodies = false

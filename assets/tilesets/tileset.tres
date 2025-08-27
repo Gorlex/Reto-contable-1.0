@@ -1,0 +1,67 @@
+[gd_resource type="TileSet" load_steps=5 format=3 uid="uid://duinki8kwtd7n"]
+
+[ext_resource type="Texture2D" uid="uid://vvc73wf1cks5" path="res://assets/tilesets/library.png" id="1_ol482"]
+[ext_resource type="Texture2D" uid="uid://ba1yldi00o6f2" path="res://assets/tilesets/room.png" id="2_2y8i6"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nlrv2"]
+texture = ExtResource("1_ol482")
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+0:0/0/y_sort_origin = 16
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 8, 16, 8, 16, 16, -16, 16)
+2:0/size_in_atlas = Vector2i(2, 2)
+2:0/0 = 0
+2:0/0/y_sort_origin = 16
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 8, 16, 8, 16, 16, -16, 16)
+4:0/size_in_atlas = Vector2i(2, 2)
+4:0/0 = 0
+4:0/0/y_sort_origin = 16
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 8, 16, 8, 16, 16, -16, 16)
+0:2/size_in_atlas = Vector2i(2, 2)
+0:2/0 = 0
+0:2/0/y_sort_origin = 16
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 8, 16, 8, 16, 16, -16, 16)
+2:2/size_in_atlas = Vector2i(2, 2)
+2:2/0 = 0
+2:2/0/y_sort_origin = 16
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 8, 16, 8, 16, 16, -16, 16)
+4:2/size_in_atlas = Vector2i(2, 2)
+4:2/0 = 0
+4:2/0/y_sort_origin = 16
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 8, 16, 8, 16, 16, -16, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lu2ub"]
+texture = ExtResource("2_2y8i6")
+0:5/0 = 0
+0:5/0/y_sort_origin = 8
+0:6/0 = 0
+0:6/0/y_sort_origin = 8
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:5/0 = 0
+1:5/0/y_sort_origin = 8
+1:6/0 = 0
+1:6/0/y_sort_origin = 8
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:5/0 = 0
+2:5/0/y_sort_origin = 8
+2:6/0 = 0
+2:6/0/y_sort_origin = 8
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:5/0 = 0
+3:5/0/y_sort_origin = 8
+3:6/0 = 0
+3:6/0/y_sort_origin = 8
+3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:6/0 = 0
+7:0/0 = 0
+7:0/0/z_index = 1
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:0/0 = 0
+6:0/0/z_index = 1
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[resource]
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 2
+sources/0 = SubResource("TileSetAtlasSource_nlrv2")
+sources/2 = SubResource("TileSetAtlasSource_lu2ub")

@@ -1,0 +1,48 @@
+[gd_scene load_steps=9 format=3 uid="uid://cosejmdn2ws03"]
+
+[ext_resource type="Script" uid="uid://d4i0ns4e0igbs" path="res://book.gd" id="1_gp5gi"]
+[ext_resource type="Texture2D" uid="uid://jxcbyi33u86r" path="res://assets/sprites/book_1.png" id="2_edau4"]
+[ext_resource type="Texture2D" uid="uid://k5ipsogkx8qf" path="res://assets/sprites/book_2.png" id="3_eglh2"]
+[ext_resource type="Texture2D" uid="uid://dj8cw1ihg1are" path="res://assets/sprites/book_3.png" id="4_34ub8"]
+[ext_resource type="Theme" uid="uid://tq07xh1fclxa" path="res://ui/theme.tres" id="5_5ueuf"]
+[ext_resource type="AudioStream" uid="uid://bi0uw4y8ykqsl" path="res://assets/sounds/book_collected.wav" id="6_ckurp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xfm5k"]
+size = Vector2(24, 24)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xeei7"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0, 0, 0.541176)
+
+[node name="Book" type="Area2D" groups=["books"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_gp5gi")
+sprites = Array[Texture2D]([ExtResource("2_edau4"), ExtResource("3_eglh2"), ExtResource("4_34ub8")])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("2_edau4")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_xfm5k")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -76.0
+offset_top = -37.0
+offset_right = 76.0
+offset_bottom = -14.0
+pivot_offset = Vector2(76, 11)
+theme = ExtResource("5_5ueuf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_xeei7")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Collected" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_ckurp")

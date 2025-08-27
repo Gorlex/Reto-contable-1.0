@@ -1,0 +1,107 @@
+[gd_scene load_steps=5 format=3 uid="uid://c0ps5lmj4f24a"]
+
+[ext_resource type="Script" uid="uid://xnik4pymj0jo" path="res://ui/ui.gd" id="1_ytlow"]
+[ext_resource type="Theme" uid="uid://tq07xh1fclxa" path="res://ui/theme.tres" id="2_topnc"]
+[ext_resource type="StyleBox" uid="uid://bxv4lnwj18uce" path="res://ui/panel.tres" id="3_attfr"]
+[ext_resource type="AudioStream" uid="uid://3r7p1b5pdmu2" path="res://assets/sounds/failed.wav" id="4_n8ugh"]
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource("1_ytlow")
+
+[node name="Main" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_topnc")
+
+[node name="Margin" type="MarginContainer" parent="Main"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Base" type="PanelContainer" parent="Main/Margin"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = ExtResource("3_attfr")
+
+[node name="Margin" type="MarginContainer" parent="Main/Margin/Base"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Main/Margin/Base/Margin"]
+layout_mode = 2
+
+[node name="Lives" type="Label" parent="Main/Margin/Base/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "Lives: 3"
+
+[node name="Score" type="Label" parent="Main/Margin/Base/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "Score: 0"
+
+[node name="Question" type="PanelContainer" parent="Main/Margin"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_styles/panel = ExtResource("3_attfr")
+
+[node name="Margin" type="MarginContainer" parent="Main/Margin/Question"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Question" type="RichTextLabel" parent="Main/Margin/Question/Margin"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 50)
+layout_mode = 2
+autowrap_mode = 2
+tab_size = 5
+
+[node name="Question-old" type="Label" parent="Main/Margin/Question/Margin"]
+layout_mode = 2
+size_flags_vertical = 1
+autowrap_mode = 2
+
+[node name="Time" type="ProgressBar" parent="Main/Margin"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_vertical = 8
+max_value = 30.0
+show_percentage = false
+
+[node name="CollectBook" type="Label" parent="Main"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Press SPACE to collect book"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Failed" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_n8ugh")
+volume_db = -6.5

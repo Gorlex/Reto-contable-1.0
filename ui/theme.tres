@@ -1,0 +1,6 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://tq07xh1fclxa"]
+
+[ext_resource type="FontFile" uid="uid://bup051lk7tudx" path="res://assets/fonts/m5x7.ttf" id="1_axja2"]
+
+[resource]
+default_font = ExtResource("1_axja2")

@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3 uid="uid://cgen21lpuo76b"]
+
+[ext_resource type="Theme" uid="uid://tq07xh1fclxa" path="res://ui/theme.tres" id="1_f7xbb"]
+[ext_resource type="Script" uid="uid://cearxpnx8d06x" path="res://ui/game_over.gd" id="2_1r3hf"]
+
+[node name="GameOver" type="ColorRect"]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_f7xbb")
+color = Color(0, 0, 0, 0.752941)
+script = ExtResource("2_1r3hf")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="Label" parent="Center/VBox"]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="Center/VBox"]
+layout_mode = 2
+
+[node name="PlayAgain" type="Button" parent="Center/VBox/VBox"]
+layout_mode = 2
+text = "Play Again"
+
+[node name="Quit" type="Button" parent="Center/VBox/VBox"]
+layout_mode = 2
+text = "Quit"
+
+[connection signal="pressed" from="Center/VBox/VBox/PlayAgain" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="Center/VBox/VBox/Quit" to="." method="_on_quit_pressed"]
